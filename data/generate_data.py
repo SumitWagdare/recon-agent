@@ -102,6 +102,13 @@ def make_records(n: int, seed: int):
             dup["entry_id"] = f"LED{i:05d}D"
             ledger_rows.append(dup)
 
+        elif roll < 0.98:
+            # 6b. Mismatch (amount drift > 50, which is outside tolerance)
+            delta = round(random.uniform(55, 100), 2)
+            ledger_row["amount"] = round(amount - delta, 2)
+            bank_rows.append(bank_row)
+            ledger_rows.append(ledger_row)
+
         else:
             # 7. Corrupted/missing reference — ledger import dropped the
             #    bank_ref field, so tier 1/2 (reference-based) can't match it.
